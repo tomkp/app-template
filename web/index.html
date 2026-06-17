@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>platform app</title>
+    <style>
+      body { font-family: system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; margin: 0; background: #fafaf9; color: #1c1917; }
+      main { text-align: center; }
+      h1 { font-size: 2rem; }
+      #msg { color: #57534e; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>it works 🎉</h1>
+      <p id="msg">calling the API…</p>
+    </main>
+    <script>
+      fetch("/api/hello")
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error("HTTP " + r.status))))
+        .then((d) => (document.getElementById("msg").textContent = d.message))
+        .catch((e) => (document.getElementById("msg").textContent = "API error: " + e.message));
+    </script>
+  </body>
+</html>

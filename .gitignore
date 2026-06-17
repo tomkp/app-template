@@ -1,0 +1,11 @@
+# Go
+/main
+*.test
+
+# Firebase (the platform writes this at deploy time)
+firebase.json
+.firebase/
+
+# Node (if you add a framework frontend)
+node_modules/
+dist/

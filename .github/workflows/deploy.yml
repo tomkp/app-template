@@ -1,0 +1,18 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # Workload Identity Federation (keyless GCP auth)
+  pull-requests: write # post preview URLs
+
+jobs:
+  deploy:
+    uses: tomkp/platform/.github/workflows/platform.yml@main
+    secrets: inherit

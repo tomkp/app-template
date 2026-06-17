@@ -1,0 +1,12 @@
+# Optional. The app name is the repo name, so it's served at
+# <repo-name>.tomkp.app — just rename the repo. This file is only here because
+# the web frontend is plain static files (no build step); delete the `web` block
+# for an API-only service, or point `build`/`output` at a real framework build.
+api:
+  runtime: go
+  source: ./api
+
+web:
+  source: ./web
+  build: "true" # static files — no build step
+  output: "."
